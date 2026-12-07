@@ -47,7 +47,9 @@ supported frameworks:
 packages:
   - LockBox3DR: [runtime, vcl, fmx]
   - LockBox3VCLDD: [design, vcl]
-  - LockBox3FMXDD: [design, fmx]
+#We cannot install FMX and VCL design packages at the same time because they use the same units. If we do, then FMX apps will get both, and VCL apps will get none. 
+#Since everything here is non visual, VCL design packages work in FMX apps anyway, so I am not sure there is a need to install FMX design packages at all. 
+ # - LockBox3FMXDD: [design, fmx]
   
 
  
