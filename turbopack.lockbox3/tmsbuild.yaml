@@ -10,7 +10,8 @@ minimum required tmsbuild version: 2.0
 application:
   id: turbopack.lockbox3 # use a short descriptive name in the form company.product. This id will be used everywhere by tms smart setup to refer to this product.
   name: Lockbox 3
-  description: TurboPack LockBox3 is a cryptography library for Delphi and C++Builder.  copyright: MPL License 1.1
+  description: TurboPack LockBox3 is a cryptography library for Delphi and C++Builder.  
+  copyright: MPL License 1.1
   url: https://github.com/TurboPack/LockBox3
  
 #  version file: version.txt  # if this line is present, then version.txt must exist, it must have at least one line, 
@@ -26,7 +27,7 @@ supported frameworks:
       - win64intel
       - win64xintel
       - winarm64ec
-    c++ builder support: false
+    c++ builder support: true
   fmx:
     ide since: delphiberlin
     platforms:
@@ -41,13 +42,12 @@ supported frameworks:
       - android32
       - android64
       - linux64
-    c++ builder support: false
+    c++ builder support: true
 
 packages:
   - LockBox3DR: [runtime, vcl, fmx]
   - LockBox3VCLDD: [design, vcl]
   - LockBox3FMXDD: [design, fmx]
-# TODO: C++ Builder packages LockBox3CR.bpl (C++Builder Runtime) / LockBox3CD.bpl (C++Builder Designtime)
   
 
  
