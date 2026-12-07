@@ -1,0 +1,69 @@
+# TMS Smart Setup definition file for Turbopack Lockbox3
+
+# BETA: only tested with Delphi 13.2 + Win32
+
+# Do not modify this file. To configure smart setup, edit tms.config.yaml instead.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/tmssoftware/smartsetup/refs/heads/main/tms/example-config/tmsbuild.schema.json
+
+minimum required tmsbuild version: 2.0
+  
+application:
+  id: turbopack.lockbox3 # use a short descriptive name in the form company.product. This id will be used everywhere by tms smart setup to refer to this product.
+  name: Lockbox 3
+  description: TurboPack LockBox3 is a cryptography library for Delphi and C++Builder.  copyright: MPL License 1.1
+  url: https://github.com/TurboPack/LockBox3
+ 
+#  version file: version.txt  # if this line is present, then version.txt must exist, it must have at least one line, 
+                             # and the line must be "something: version". like for example "tms.example: 1.0.3". 
+                             # The text after ":" will be used as version number to display along the name.
+
+# TODO: C++ Builder Support
+supported frameworks:
+  vcl:
+    ide since: delphiberlin
+    platforms:
+      - win32intel
+      - win64intel
+      - win64xintel
+      - winarm64ec
+    c++ builder support: false
+  fmx:
+    ide since: delphiberlin
+    platforms:
+      - win32intel
+      - win64intel
+      - macos32intel
+      - macos64intel    
+      - macos64arm
+      - iossimulator
+      - iosdevice32
+      - iosdevice64
+      - android32
+      - android64
+      - linux64
+    c++ builder support: false
+
+packages:
+  - LockBox3DR: [runtime, vcl, fmx]
+  - LockBox3VCLDD: [design, vcl]
+  - LockBox3FMXDD: [design, fmx]
+# TODO: C++ Builder packages LockBox3CR.bpl (C++Builder Runtime) / LockBox3CD.bpl (C++Builder Designtime)
+  
+
+ 
+# The settings in the this section are only needed if the packages don't follow smartsetup conventions
+package options:
+  # Use this section only if you are not using the standard smartsetup folders for the packages.
+  # Note that if the same folder supports for example Delphi 11 and Delphi 12 (by using Lbsuffix $(auto)), you can 
+  # write the same folder for 11 and 12.
+  package folders:
+    delphiberlin: Berlin\Delphi
+    delphitokyo: Tokyo\Delphi
+    delphirio: Rio\Delphi
+    # does not work because of this bug:
+    # https://github.com/TurboPack/LockBox3/issues/23
+    #delphisydney: Sydney\Delphi
+    
+    delphi11+: 11AndAbove\Delphi
+
+
